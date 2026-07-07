@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "resume-after-limit",
+  "version": "0.1.0",
+  "description": "Schedule a Claude Code session to resume automatically after a rate limit reset.",
+  "author": {
+    "name": "Carla Ostmann",
+    "email": "ostmanncarla@gmail.com"
+  },
+  "skills": [
+    "./"
+  ]
+}
