@@ -11,8 +11,11 @@ This came out of heavy Fable/Opus-maxxing across two Max subscriptions: long mul
 Run the command from any terminal:
 
 ```sh
-claude-resume-after-limit
+resume
 ```
+
+The installer also exposes the explicit names `resume-after-limit` and
+`claude-resume-after-limit`.
 
 By default it opens a deterministic terminal picker across all local Claude projects. Pick the rate-limited session you want to resume. It then:
 
@@ -32,19 +35,19 @@ pick up where you left off
 Override it:
 
 ```sh
-claude-resume-after-limit "continue the workflow and write the final docs"
+resume "continue the workflow and write the final docs"
 ```
 
 Limit the picker to the current project:
 
 ```sh
-claude-resume-after-limit --current-project
+resume --current-project
 ```
 
 Skip the picker and use the newest current-project session transcript:
 
 ```sh
-claude-resume-after-limit --no-picker
+resume --no-picker
 ```
 
 ## Why not a Claude slash command?
@@ -55,13 +58,20 @@ This tool is intentionally a normal deterministic executable.
 
 ## Install
 
-Clone this repo, then symlink or copy the command into your PATH:
+Clone this repo, then install the command shims into your PATH:
 
 ```sh
-git clone https://github.com/ostmann/resume-after-limit.git
-mkdir -p ~/.local/bin
-ln -sf "$PWD/resume-after-limit/scripts/resume_after_limit.py" ~/.local/bin/claude-resume-after-limit
-chmod +x ~/.local/bin/claude-resume-after-limit
+git clone https://github.com/carlaost/resume-after-limit.git
+cd resume-after-limit
+scripts/install.sh
+```
+
+By default this installs `resume`, `resume-after-limit`, and
+`claude-resume-after-limit` into `~/.local/bin`. Pass another target directory
+if needed:
+
+```sh
+scripts/install.sh /usr/local/bin
 ```
 
 If you want Claude Code to recognize it as a local plugin/skill too, copy or symlink the repo to:
@@ -70,7 +80,7 @@ If you want Claude Code to recognize it as a local plugin/skill too, copy or sym
 ~/.claude/skills/resume-after-limit
 ```
 
-The executable remains the supported interface.
+The executable commands remain the supported interface.
 
 ## Requirements
 
